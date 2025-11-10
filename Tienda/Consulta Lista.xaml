@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tienda.Consulta_Lista"
+             Title="Consulta_Lista">
+    <VerticalStackLayout Padding="10" Spacing="20">
+        <VerticalStackLayout.Background>
+            <LinearGradientBrush EndPoint="1,1">
+                <GradientStopCollection>
+                    <GradientStop Offset="0.0" Color="DarkRed"/>
+                    <GradientStop Offset="0.25" Color="Red"/>
+                    <GradientStop Offset="0.50" Color="OrangeRed"/>
+                    <GradientStop Offset="0.75" Color="DarkOrange"/>
+                    <GradientStop Offset="1.0" Color="Gold"/>
+                </GradientStopCollection>
+            </LinearGradientBrush>
+        </VerticalStackLayout.Background>
+        <Label Text="Consulta Global"
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <Label Text="Filtrar por ciudad: "/>
+        <Picker x:Name="pickerCiudad" 
+                SelectedIndexChanged="filtrado"
+                Title="Selecione la ciudad de pertenencia"/>
+        <HorizontalStackLayout>
+            <Label Text="VIP: " VerticalOptions="Center"/>
+            <Picker x:Name="exclusivo" Title="Es VIP?"
+                    SelectedIndexChanged="filtrado">
+                <Picker.Items>
+                    <x:String>Todos</x:String>
+                    <x:String>VIP</x:String>
+                    <x:String>NO VIP</x:String>
+                </Picker.Items>
+            </Picker>
+        </HorizontalStackLayout>
+
+        <Grid ColumnDefinitions="2*,2*,2*,3*,3*,3*" Padding="5">
+            <Label Text="Nombre" FontAttributes="Bold" Grid.Column="0"/>
+            <Label Text="Apellido" FontAttributes="Bold" Grid.Column="1"/>
+            <Label Text="Ciudad" FontAttributes="Bold" Grid.Column="2"/>
+            <Label Text="Correo" FontAttributes="Bold" Grid.Column="3"/>
+            <Label Text="Comentario" FontAttributes="Bold" Grid.Column="4"/>
+            <Label Text="VIP" FontAttributes="Bold" Grid.Column="5"/>
+        </Grid>
+        <ScrollView>
+            <CollectionView x:Name="lista">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="2*, 2*, 2*, 3*, 3*,3*" Padding="5">
+                        <Label Text="{Binding Nombre}" FontAttributes="Bold" Grid.Column="0"/>
+                        <Label Text="{Binding Apellido}" Grid.Column="1"/>
+                        <Label Text="{Binding Ciudad}" Grid.Column="2"/>
+                        <Label Text="{Binding Correo}" Grid.Column="3"/>
+                        <Label Text="{Binding Comentario}" Grid.Column="4"/>
+                        <Label Text="{Binding VIP, StringFormat= 'VIP: {0}'}" Grid.Column="5"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>

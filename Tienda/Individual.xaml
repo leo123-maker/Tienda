@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tienda.Individual"
+             Title="Individual">
+    
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout.Background>
+            <LinearGradientBrush EndPoint="1,1">
+                <GradientStopCollection>
+                    <GradientStop Offset="0.0" Color="DarkBlue"/>
+                    <GradientStop Offset="0.25" Color="Blue"/>
+                    <GradientStop Offset="0.50" Color="DeepSkyBlue"/>
+                    <GradientStop Offset="0.75" Color="LightSkyBlue"/>
+                    <GradientStop Offset="1.0" Color="LightCyan"/>
+                </GradientStopCollection>
+            </LinearGradientBrush>
+        </VerticalStackLayout.Background>
+        <Entry x:Name="Buscador"
+               Placeholder="Buscar cliente..."
+               TextChanged="Buscador_TextChanged"
+               FontSize="16"
+               Margin="0,0,0,10"/>
+        <Frame BorderColor="Yellow" Padding="15" CornerRadius="30" BackgroundColor="Blue">
+            <VerticalStackLayout Spacing="8">
+                <Image Source="pulgar_arriba.png" WidthRequest="150" IsVisible="{Binding VIP}"/>
+                <Label Text="VIP"
+                       FontSize="15"
+                       TextColor="Yellow"
+                          FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       IsVisible="{Binding VIP}"/>
+
+                <Label Text="{Binding Nombre}" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="{Binding Correo}" FontSize="16" TextColor="White"/>
+
+                <Label Text="{Binding Ciudad}" FontSize="14" TextColor="White"/>
+                <Label Text="{Binding Correo}" FontSize="14" TextColor="White"/>
+            </VerticalStackLayout>
+        </Frame>
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+            <Button Text="Anterior" Clicked="Anterior" BackgroundColor="LightBlue"/>
+            <Button Text="Siguiente" Clicked="Siguiente" BackgroundColor="LightBlue"/>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

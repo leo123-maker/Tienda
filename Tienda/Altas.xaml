@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tienda.Altas"
+             Title="Altas"
+             BackgroundColor="Green">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Añadir" Clicked="añadiendo"/>
+        <ToolbarItem Text="Modificar" Clicked="modifico"/>
+        <ToolbarItem Text="Borrar" Clicked="borrado"/>
+        <ToolbarItem Text="Limpiar" Clicked="limpiar"/>
+    </ContentPage.ToolbarItems>
+    <ScrollView>
+        <Grid RowDefinitions="Auto, *"
+          ColumnDefinitions="200, *"
+          Padding="10">
+            <Grid.Background>
+                <LinearGradientBrush EndPoint="1,1">
+                    <GradientStopCollection>
+                        <GradientStop Offset="0.0" Color="#051937"/>
+                        <GradientStop Offset="0.25" Color="#004d7a"/>
+                        <GradientStop Offset="0.5" Color="#008793"/>
+                        <GradientStop Offset="0.75" Color="#00bf72"/>
+                        <GradientStop Offset="1.0" Color="#a8eb12"/>
+                    </GradientStopCollection>
+                </LinearGradientBrush>
+                
+            </Grid.Background>
+            <VerticalStackLayout Grid.Row="0" Grid.Column="0" Padding="10" Spacing="10">
+                <Label Text="Clientes: "/>
+                <Picker x:Name="picker" SelectedIndexChanged="seleccion"/>
+
+            </VerticalStackLayout>
+        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Padding="20" Spacing="15">
+            <Label Text="Nombre: "/>
+            <Entry x:Name="Nombre" Placeholder="Nombre"/>
+            <Label Text="Apellidos: "/>
+            <Entry Placeholder="Apellidos" x:Name="Apellido"/>
+            <Label Text="Ciudad: "/>
+            <Entry Placeholder="Ciudad" x:Name="Ciudad"/>
+            <Label Text="Correo Electronico: "/>
+            <Entry Placeholder="Correo Electronico" x:Name="Correo"/>
+                <Label Text="Comentarios: "/>
+                <Editor Placeholder="Comenta" HeightRequest="100" x:Name="Comentario"/>
+                <HorizontalStackLayout>
+                    <Label Text="VIP" VerticalOptions="Center"/>
+                    <CheckBox x:Name="VIP"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>
